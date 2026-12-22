@@ -167,26 +167,38 @@ html, body {
 
 /* ── Mobile / Tablet responsive ── */
 
-/* Phone portrait (<=768px): reflow to scrollable single-column */
-@media screen and (max-width:768px) and (orientation:portrait) {
-  html, body { overflow:auto; overflow-x:hidden; }
-  #stage {
-    position:static !important;
-    transform:none !important;
-    width:100vw !important; height:auto !important;
-    top:0 !important; left:0 !important;
-  }
-  .slide {
-    position:static !important;
-    display:none;
-    width:100vw !important; height:auto !important;
-    min-height:100vh;
-    overflow:visible !important;
-    padding:16px 16px 80px;
-    transform:none !important;
-  }
-  .slide.active { display:block; }
+/* Mobile: the deck keeps its exact 1920x1080 layout and is scaled to fit the screen by JS.
+   No reflow, so every slide looks the same as on desktop. */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+/* Compact nav on small screens so all four buttons fit */
+@media screen and (max-width:600px) {
+  #nav { gap:8px; padding:0 8px; }
+  #nav button { padding:0 14px; font-size:13px; }
+  #nav span { min-width:44px; font-size:13px; }
 }
+@media screen and (max-height:500px) {
+  #nav { height:40px; }
+  #nav button { height:30px; }
+}
+
+/* Rotate hint: phones held upright only, screen only */
+#rotate-hint { display:none; }
+@media screen and (max-width:768px) and (orientation:portrait) {
+  #rotate-hint {
+    display:flex; align-items:center; gap:10px;
+    position:fixed; top:12px; left:12px; right:12px; z-index:9998;
+    background:#D2FF3B; color:#1A1A1A; border-radius:14px;
+    padding:10px 14px; font-family:var(--font); font-size:14px; font-weight:600; line-height:1.3;
+    box-shadow:0 4px 16px rgba(0,0,0,0.35);
+  }
+  #rotate-hint.dismissed { display:none; }
+  #rotate-hint button {
+    margin-left:auto; background:none; border:none; font-size:20px; line-height:1;
+    color:#1A1A1A; padding:4px 6px; cursor:pointer;
+  }
+}
+@media print { #rotate-hint { display:none !important; } }
 
 /* Touch device nav improvements */
 @media (hover:none) and (pointer:coarse) {
@@ -266,14 +278,6 @@ html, body {
   width:800px; font-size:22px; font-weight:400;
   color:#1A1A1A; font-family:'Nunito Sans',sans-serif;
   z-index:4; line-height:1.4;
-}
-/* ── Mobile stacking ─────────────────────────────────────────────────────── */
-@media screen and (max-width:900px) {
-  #s1 .s1-hero { width:100%; left:0; top:0; height:auto; }
-  #s1 .s1-wordmark { left:50%; transform:translateX(-50%); top:360px; width:80%; }
-  #s1 .s1-tagline { left:5%; width:90%; top:500px; }
-  #s1 .s1-tagline p { font-size:38px; }
-  #s1 .s1-rule { left:0; }
 }
 </style>
 <!-- Hero: product photo used as-is, light gray background intact -->
@@ -520,13 +524,6 @@ html, body {
   font-size:22px; font-weight:300; color:rgba(255,255,255,0.65); line-height:1.5;
 }
 
-/* ── Mobile stacking ── */
-@media screen and (max-width:768px) and (orientation:portrait) {
-  #s4 .s4-body { flex-direction:column; top:180px; left:20px; right:20px; gap:14px; }
-  #s4 .s4-audience { flex:none; }
-  #s4 .s4-sol-grid { grid-template-columns:1fr; grid-template-rows:auto; }
-  #s4 .s4-hdr { left:20px; }
-}
 </style>
 
 <!-- Header -->
@@ -1202,7 +1199,7 @@ html, body {
     <div class="s8-card">
       <div class="s8-badge">01</div>
       <div class="s8-copy">
-        <div class="s8-fig">13,000+</div>
+        <div class="s8-fig">14,000+</div>
         <div class="s8-head">Waitlist Signups</div>
         <div class="s8-desc">Organic demand before product launch or paid marketing. Members actively awaiting the device.</div>
       </div>
@@ -1211,7 +1208,7 @@ html, body {
     <div class="s8-card">
       <div class="s8-badge">02</div>
       <div class="s8-copy">
-        <div class="s8-fig">130,000+</div>
+        <div class="s8-fig">132,000+</div>
         <div class="s8-head">Social Media Followers</div>
         <div class="s8-desc">Community built across platforms through authentic storytelling. No paid acquisition.</div>
       </div>
@@ -1239,7 +1236,7 @@ html, body {
 
   <!-- CENTER: Flywheel SVG -->
   <div class="s8-flywheel">
-    <svg viewBox="-60 0 630 740" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg viewBox="-95 0 750 740" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <!-- Outer dashed ring clip -->
         <style>
@@ -2057,7 +2054,7 @@ html, body {
 </div>
 
 <!-- Update note -->
-<div class="s11-update">This pitch deck is updated weekly. Last updated December 1, 2026.</div>
+<div class="s11-update">This pitch deck is updated weekly. Last updated December 22, 2026.</div>
 
 <div class="foot foot-dark">
   <div class="foot-num">11</div>
@@ -2081,6 +2078,8 @@ html, body {
     <div class="pi-warn" id="pi-warn">Warning: some images did not load. The PDF may be missing visuals.</div>
   </div>
 </div>
+
+<div id="rotate-hint" role="note"><span>Best viewed in landscape. Rotate your phone for a larger slide.</span><button type="button" id="rotate-close" aria-label="Dismiss">&times;</button></div>
 
 <div id="nav">
   <button id="prev-btn" aria-label="Previous slide">&larr; Prev</button>
@@ -2117,24 +2116,24 @@ html, body {
   document.getElementById('prev-btn').addEventListener('click', function() { go(-1); });
   document.getElementById('next-btn').addEventListener('click', function() { go(1); });
 
-  // ── Scale stage to viewport (all screen sizes except phone portrait) ──
+  // ── Scale stage to viewport (all devices, same layout everywhere) ──
   function scale() {
-    // Only skip for phone portrait — CSS handles that case
-    var phonePt = window.matchMedia('screen and (max-width:768px) and (orientation:portrait)').matches;
-    if (phonePt) return;
     var s = document.getElementById('stage');
-    var sw = window.innerWidth, sh = window.innerHeight - 52; // subtract nav bar
+    var navEl = document.getElementById('nav');
+    var navH = navEl ? navEl.offsetHeight : 52;
+    var vv = window.visualViewport;
+    var sw = document.documentElement.clientWidth || window.innerWidth;
+    var sh = window.innerHeight - navH;
     var sc = Math.min(sw / 1920, sh / 1080);
+    s.style.transformOrigin = 'top left';
     s.style.transform = 'scale(' + sc + ')';
     s.style.left = ((sw - 1920 * sc) / 2) + 'px';
     s.style.top  = ((sh - 1080 * sc) / 2) + 'px';
-    // On small screens, ensure stage is visible (don't go below readable size)
-    if (sc < 0.2) {
-      s.style.transformOrigin = 'top left';
-    }
   }
   scale();
   window.addEventListener('resize', scale);
+  var rc = document.getElementById('rotate-close');
+  if (rc) rc.addEventListener('click', function(){ document.getElementById('rotate-hint').classList.add('dismissed'); });
   window.addEventListener('orientationchange', function() {
     setTimeout(scale, 120);
   });
@@ -2153,12 +2152,16 @@ html, body {
     return false;
   }
 
+  var multiTouch = false;
   document.addEventListener('touchstart', function(e) {
+    if (e.touches.length > 1) multiTouch = true;
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
   }, { passive: true });
 
   document.addEventListener('touchend', function(e) {
+    if (multiTouch) { if (e.touches.length === 0) multiTouch = false; return; }
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;
     var dx = e.changedTouches[0].clientX - touchStartX;
     var dy = e.changedTouches[0].clientY - touchStartY;
     // Only navigate if horizontal movement dominates and exceeds threshold
